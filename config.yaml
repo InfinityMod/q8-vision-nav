@@ -1,0 +1,35 @@
+drone:
+  ip: "192.168.1.1"
+  rtsp_port: 7070
+  client_rtp_port: 27448
+  enable_video: true
+  debug_ctrl: false
+  trim: [0, 0, 0]
+  # horizontal, +-1: measured with localization/calibrate_camera.py
+  camera_hfov_deg: 39.0
+
+teleop:
+  speed: 0.7
+  throttle_scale: 1.0
+  stick_hold_sec: 0.25
+
+depth:
+  enabled: true
+  use_mps: true
+  # rows of the depth picture, multiple of 14. Lower is faster only with a Depth Anything model;
+  # MoGe-2 takes as long and just gives a smaller picture.
+  depth_input_height: 252
+  depth_model_id: "moge-2-vitb"  # explore needs a model that tells metres. Once: localization/install_moge.sh
+  # 3 times as fast but wrong close up: "depth-anything/Depth-Anything-V2-Metric-Indoor-Small-hf"
+
+localization:
+  memor_weights: "localization/third_party/memor/weights"  # from this folder, or an absolute path
+
+rviz:
+  launch_rviz: true
+  config_file: "rviz/hasakee_q8.rviz"
+
+explore:
+  # ./launch_mac.sh explore: X turns exploring on and off, SPACE is the emergency stop. Turns are stick fractions.
+  max_yaw: 0.3
+  depth_timeout_s: 0.5

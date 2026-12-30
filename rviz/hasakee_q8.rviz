@@ -1,0 +1,116 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+  - Class: rviz_common/Views
+    Name: Views
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Class: rviz_default_plugins/Grid
+      Enabled: true
+      Name: Grid
+      Line Style:
+        Line Width: 0.03
+        Value: Lines
+      Normal Cell Count: 0
+      Plane: XY
+      Plane Cell Count: 10
+      Reference Frame: <Fixed Frame>
+    - Class: rviz_default_plugins/Image
+      Enabled: true
+      Name: RGB Camera
+      Topic:
+        Depth: 1
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Best Effort
+        Value: /camera/image_raw
+    - Class: rviz_default_plugins/Image
+      Enabled: true
+      Name: Depth Map
+      Topic:
+        Depth: 1
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Best Effort
+        Value: /camera/depth_raw
+    - Class: rviz_default_plugins/MarkerArray
+      Enabled: false
+      Name: Historical Camera Path - Visual Odometry
+      Topic:
+        Depth: 1
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /drone/visual_trajectory_markers
+    - Class: rviz_default_plugins/PointCloud2
+      Enabled: true
+      Name: Live Room Map
+      Color Transformer: RGB8
+      Style: Points
+      Size (Pixels): 3
+      Decay Time: 0
+      Topic:
+        Depth: 1
+        Durability Policy: Transient Local
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /drone/live_map_points
+    - Class: rviz_default_plugins/MarkerArray
+      Enabled: true
+      Name: Live Room Map - Drone Trail
+      Topic:
+        Depth: 1
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /drone/live_map_trail
+    - Class: rviz_default_plugins/PointCloud2
+      Enabled: true
+      Name: Stored Room Map - Memor
+      Color Transformer: RGB8
+      Style: Points
+      Size (Pixels): 2
+      Decay Time: 0
+      Topic:
+        Depth: 1
+        Durability Policy: Transient Local
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /drone/stored_room_points
+    - Class: rviz_default_plugins/MarkerArray
+      Enabled: true
+      Name: Stored Room Map - Place and Route
+      Topic:
+        Depth: 1
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /drone/stored_room_plan
+    - Class: rviz_default_plugins/Axes
+      Enabled: true
+      Name: Drone (live pose)
+      Length: 0.3
+      Radius: 0.02
+      Reference Frame: camera_link
+  Global Options:
+    Background Color: 48; 48; 48
+    Fixed Frame: start_place
+    Frame Rate: 30
+  Name: root
+  Tools:
+    - Class: rviz_default_plugins/MoveCamera
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Distance: 7.5
+      Focal Point:
+        X: 0.0
+        Y: 0.0
+        Z: 0.5
+      Name: Current View
+      Pitch: 0.9
+      Yaw: 3.2
+Window Geometry:
+  Height: 840
+  Width: 1400

@@ -1,0 +1,15 @@
+# Needs macOS on Apple Silicon, a ROS 2 Jazzy environment (rclpy, cv_bridge, sensor_msgs_py, tf2_ros, rviz2 and
+# rmw_cyclonedds_cpp, for example from RoboStack) and the ffmpeg program. Minimum versions are the ones tested.
+numpy>=2.5.3
+opencv-python>=4.13.0,<5  # not tested with 5
+PyYAML>=6.0.3
+scipy>=1.18.1
+torch>=2.15
+mlx>=0.32.2
+safetensors>=0.8.0
+huggingface_hub>=2.8.0  # MoGe-2 imports it
+tqdm>=4.70.2  # XFeat imports it
+# Only for a Depth Anything depth_model_id in config.yaml:
+transformers>=5.27.1
+# Only for the tests:
+pytest>=9.1.1

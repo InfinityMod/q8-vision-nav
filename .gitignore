@@ -1,0 +1,16 @@
+# Private camera footage, room maps, calibration and downloaded code and weights stay local.
+/runs/
+/localization/third_party
+/calibration.json
+/calibration.tmp
+*.npz
+*.safetensors
+*.pt
+*.avi
+*.mp4
+!/docs/**/*.avi
+!/docs/**/*.mp4
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.DS_Store

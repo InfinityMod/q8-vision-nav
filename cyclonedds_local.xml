@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Used by ./launch_mac.sh explore. FastDDS hung in its own shared-memory locks in 3 of 4 starts, and the
+     window must not wait for that in flight. Only this computer; macOS sends at most 9216 bytes per packet, and one raw
+     camera picture is 0.7 MB, so the buffer has to hold a few of them. -->
+<CycloneDDS xmlns="https://cdds.io/config">
+  <Domain Id="any">
+    <General>
+      <Interfaces><NetworkInterface name="lo0" multicast="false"/></Interfaces>
+      <AllowMulticast>false</AllowMulticast>
+      <MaxMessageSize>9000B</MaxMessageSize>
+      <FragmentSize>8800B</FragmentSize>
+    </General>
+    <Discovery>
+      <ParticipantIndex>auto</ParticipantIndex>
+      <MaxAutoParticipantIndex>40</MaxAutoParticipantIndex>
+      <Peers><Peer address="127.0.0.1"/></Peers>
+    </Discovery>
+    <Internal>
+      <SocketReceiveBufferSize min="1MB" max="4MB"/>
+    </Internal>
+  </Domain>
+</CycloneDDS>
